@@ -1,84 +1,90 @@
-<img src="images/cover.png" alt="Competitor intelligence dashboard. Competitor news is collected, assessed and explained by AI, and the top three developments each week are shown on one dashboard." width="100%">
+<img src="images/cover.png" alt="AI-Powered Competitor Intelligence Dashboard – automated news collection, explainable relevance scoring and weekly strategic insights." width="100%">
 
-# Competitor intelligence dashboard
+# AI-Powered Competitor Intelligence Dashboard
 
-A tool that reads ten company newsrooms, works out which stories matter to NCS, and explains why.
+**Internship Project (NCS Group)**
+
+Designed and developed an AI-powered dashboard to consolidate official competitor updates, assess their strategic relevance to NCS and surface the key developments each week. The dashboard provides a structured way to monitor competitors while allowing users to understand and review the reasoning behind each recommendation.
 
 | | |
 |:--|:--|
-| **When** | June to September 2026 |
-| **Where** | NCS Group, CEO Office, as Strategy and Innovation Intern |
-| **Team** | Just me |
-| **Built with** | Python, Streamlit, SQLite, BeautifulSoup, a custom GPT |
-| **Code** | Private, because it belongs to NCS |
+| **Period** | Jun 2026 – Sep 2026 |
+| **Role** | Strategy and Innovation Intern, CEO Office |
+| **Team** | Individual project |
+| **Tech stack** | Python, Streamlit, SQLite, BeautifulSoup, Custom GPT |
+| **Source code** | Private; this repository documents the project as a portfolio case study |
 
-> **On my resume:** "Designed and deployed an AI-powered competitor intelligence dashboard on NCS servers, automating collection of official competitor updates and using AI to summarise developments, assess NCS relevance and surface weekly Top NCS Insights."
+## Problem Context
 
-## In short
+Monitoring competitor developments across multiple company newsrooms requires manually navigating different websites, identifying new announcements and assessing their implications for the business. With updates spanning contracts, partnerships, emerging technologies and market expansion, consolidating the news alone does not address the difficulty of identifying which developments warrant management's attention.
 
-Companies announce new contracts, partnerships and products every day. Reading ten newsrooms by hand takes time, and at the end you still have to decide which stories matter.
+The challenge was to automate news collection and transform the information into a prioritised view of the competitive landscape, with clear explanations of why each development matters to NCS.
 
-This dashboard does the collecting, and AI does the first read. Every story gets a summary, a category, a score out of 100 and a written reason. The three highest scores each week go on one page.
+## Approach
 
-## What it does
+Designed the dashboard from scratch around three key questions: what are competitors doing, why does it matter to NCS, and which developments should management prioritise?
 
-- **Collects the news.** One click checks all ten newsrooms and saves the full text of anything new.
-- **Shows the whole market in one grid.** Types of news run down the side and companies run across the top. Red means high relevance, yellow medium, green low. Click a cell to read every story behind it.
-- **Picks the top three each week.** The ranking updates as new results come in.
-- **Explains every score.** Open any story to see the summary, the reason for its score and a link to the original.
-- **Lets people disagree.** Anyone can correct a story's categories by hand.
-- **Works for other teams.** The list of newsrooms lives in one small file, so another department can follow different companies. A site with an unusual layout may need its own reader.
+- Automated news collection across ten official competitor newsrooms, developing source-specific readers to accommodate different website structures while preventing duplicate articles from entering the database.
+- Reworked the initial keyword-based classification approach into a structured AI assessment framework, evaluating each development according to its strategic relevance rather than simply the topics or keywords mentioned.
+- Designed an interactive competitor-category matrix to give users an overview of the competitive landscape, with the ability to explore individual developments, their relevance scores and supporting evidence.
+- Developed a weekly ranking that identifies the three highest-scoring developments based on their publication dates, allowing users to revisit previous reporting weeks.
+- Built a validation workflow to check AI-generated results before they are reflected in the dashboard.
 
-## How it works
+## What It Does
+
+| Feature | How it supports users |
+|:--|:--|
+| **Dashboard** | Presents competitor developments across business categories in a colour-coded matrix. Users can identify high-relevance developments at a glance and explore all articles within each category. |
+| **Top NCS Insights** | Highlights the three highest-scoring developments each week, accompanied by their summaries, relevance explanations and original sources. |
+| **Favourites** | Allows users to save developments of interest for subsequent review. |
+| **Database** | Provides a searchable archive of collected articles, with filters for competitor, category, relevance, publication date and AI analysis status. |
+| **System Status** | Provides visibility into collection progress, recent refreshes and source failures. |
+
+## How It Works
 
 ```mermaid
-flowchart LR
-    A[Ten newsrooms] --> B[Collect the<br/>full articles]
-    B --> C[Remove<br/>duplicates]
-    C --> D[AI reads and<br/>scores each one]
-    D --> E{Does the result<br/>pass the checks?}
-    E -- yes --> F[Dashboard and<br/>weekly top three]
-    E -- no --> G[Rejected, with<br/>a list of errors]
+flowchart TD
+    A[Official competitor newsrooms] --> B[Collect and deduplicate articles]
+    B --> C[Prepare tracked analysis CSV]
+    C --> D[Assess articles using Custom GPT]
+    D --> E[Import and validate AI results]
+    E --> F{Valid analysis batch?}
+    F -- Yes --> G[Review and confirm import]
+    F -- No --> H[Flag errors for correction]
+    G --> I[Competitor dashboard and weekly insights]
 ```
 
-The AI step uses a custom GPT. The dashboard prepares one file, a person runs it through the GPT, and the results come back in. That adds a manual step, but it needs no outside AI connection, and nothing on the dashboard changes until a person approves it.
+### Automated news collection
 
-## How a story gets its score
+Recognised that official newsrooms differ in how articles are published and indexed. Developed nine source-specific readers and a general reader to retrieve newly published articles, extract available content and avoid repeated collection of the same news. A source failure is recorded without interrupting collection from the other newsrooms.
 
-"Is this important?" is too vague a question, for people or for AI. So the AI answers six smaller ones and the points add up.
+### How a story gets its score
 
-<img src="images/scoring.png" alt="A made-up article scored on six questions, with a total of 82 out of 100, rated High." width="100%">
+Recognised that an announcement mentioning AI or a new partnership is not necessarily strategically relevant to NCS. Designed a six-factor assessment framework covering competitive impact, market relevance, capabilities, commercial significance, urgency and strength of evidence.
 
-The last question does a lot of work. Press releases are written to sound impressive, so a story with no named customer, date or figure loses points however exciting it reads.
+Each article receives a summary, one or more categories, a relevance score out of 100 and a written explanation. The assessment distinguishes substantive developments from broad promotional claims by considering the evidence provided in the article.
 
-## Decisions that shaped it
+<img src="images/scoring.png" alt="Illustrative example of an article receiving a relevance score based on six assessment criteria. The article and scores are fictional." width="100%">
 
-**From keywords to questions.** The first version sorted stories by keyword. That can tell you a story mentions AI, but not whether anyone should care. I replaced it with the six questions.
+Users can review the rationale alongside the extracted article text and original source, rather than relying solely on a numerical score.
 
-**Check the AI before believing it.** AI can skip a row, make up a category, or give a score of 80 and call it "Low". Before anything reaches the dashboard, the tool checks that every article came back exactly once, every category is real, every score matches its label and every score has a reason. If one row is wrong, the whole batch is rejected.
+### AI analysis and validation
 
-**Nine websites, nine ways in.** Most newsrooms don't list their articles in plain HTML. Some hide them behind a search service, a feed or a block of code. One company's site map gives the date a page was *edited*, not published, so old news looked new. I wrote nine separate readers to handle this, and the tenth site uses a general one.
+Designed the analysis workflow around a tracked CSV export and a Custom GPT. Users submit the CSV for analysis and import the returned results into the dashboard. This preserves a manual review step without requiring a direct AI API integration.
 
-**One broken website shouldn't stop the rest.** Websites change without warning. If one fails, the other nine still finish and the failure shows up on a status page.
+Before a tracked batch is imported, the application checks for missing or duplicate article IDs, unrecognised categories, inconsistent relevance labels and scores, and missing explanations. Users can preview the results and confirm the import. Incomplete or invalid tracked batches are rejected to prevent incomplete analysis from entering the dashboard.
 
-## What makes it different
+## Results & Validation
 
-A news alert tells you that something happened. This tells you whether it matters to one particular company, shows its reasoning, and lets you overrule it.
+- Delivered a working competitor intelligence dashboard that consolidates news from ten official newsrooms into one searchable, prioritised platform.
+- Enabled users to review weekly developments and trace AI-generated relevance assessments back to their supporting article evidence.
+- Designed a configurable source registry to support adaptation to other teams' competitor monitoring needs, with additional readers where necessary.
+- All 61 offline automated tests passed in a local verification run, covering collection, duplicate handling, batch validation, ranking and dashboard data workflows.
 
-## What I'd do next
+## Limitations & Next Steps
 
-- Connect the AI step directly, once there is an approved way to do it, so no file has to be moved by hand.
-- Have a few people score the same stories and compare their scores with the AI's.
+The collection and ranking workflows are automated, while the Custom GPT assessment requires a manual export and import. Validation checks the structure and consistency of AI results, not their factual accuracy or commercial judgement. Reviewing scores against analyst assessments and connecting an approved AI integration would be valuable next steps.
 
-## Skills this shows
+*The illustrations use fictional articles and scores. Internal source code and company data remain private.*
 
-| Skill | Where |
-|:--|:--|
-| Designing AI people can check | Six-question scoring, written reasons, checks on every batch |
-| Data engineering | Nine custom readers, duplicate removal, safe imports |
-| Product thinking | One grid and one weekly top three, not another inbox |
-| Knowing the business | Scores built around NCS's market, not general news value |
-
-<sub>The article, scores and grid in the pictures are made up. Nothing here comes from NCS's data.</sub>
-
-[Back to my profile](https://github.com/joshualee123456)
+[Back to my portfolio](https://github.com/joshualee123456)
