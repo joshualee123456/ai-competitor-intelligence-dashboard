@@ -1,4 +1,4 @@
-<img src="images/cover.png" alt="Competitor intelligence dashboard. Ten company newsrooms in, the three stories that matter this week out." width="100%">
+<img src="images/cover.png" alt="Competitor intelligence dashboard. Competitor news is collected, assessed and explained by AI, and the top three developments each week are shown on one dashboard." width="100%">
 
 # Competitor intelligence dashboard
 
@@ -12,7 +12,7 @@ A tool that reads ten company newsrooms, works out which stories matter to NCS, 
 | **Built with** | Python, Streamlit, SQLite, BeautifulSoup, a custom GPT |
 | **Code** | Private, because it belongs to NCS |
 
-> **On my resume:** "Designed and deployed an AI-powered competitor intelligence dashboard on NCS servers, automating collection of official competitor updates and using AI to summarise developments, assess NCS relevance and surface weekly Top NCS insights."
+> **On my resume:** "Designed and deployed an AI-powered competitor intelligence dashboard on NCS servers, automating collection of official competitor updates and using AI to summarise developments, assess NCS relevance and surface weekly Top NCS Insights."
 
 ## In short
 
