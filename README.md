@@ -7,7 +7,7 @@ A tool that reads ten company newsrooms, works out which stories matter to NCS, 
 | | |
 |:--|:--|
 | **When** | June to September 2026 |
-| **Where** | NCS Group, CEO Office, as Growth and Innovation Intern |
+| **Where** | NCS Group, CEO Office, as Strategy and Innovation Intern |
 | **Team** | Just me |
 | **Built with** | Python, Streamlit, SQLite, BeautifulSoup, a custom GPT |
 | **Code** | Private, because it belongs to NCS |
